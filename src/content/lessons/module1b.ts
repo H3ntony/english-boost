@@ -1,0 +1,422 @@
+import type { Lesson } from '../../types/content'
+import { fix, gap, mcq, order, tr } from '../helpers'
+
+/** MODULO 1 — Fondamenta (parte B) */
+export const module1b: Lesson[] = [
+  {
+    id: 'm1-past-simple', module: 1, level: 'A1', minutes: 30, prereq: ['m1-present-simple'],
+    title: 'Past simple (regular and irregular verbs)', titleIt: 'Past simple: verbi regolari e irregolari',
+    weight: { A2: 3, B1: 3, B2: 2 },
+    explain: [
+      'Il past simple racconta azioni CONCLUSE in un momento PRECISO del passato (sappiamo, chiediamo o capiamo QUANDO): yesterday, last week, two days ago, in 2020. Corrisponde al nostro passato prossimo e passato remoto: "ieri ho mangiato" = I ate yesterday.',
+      'Verbi regolari: + ED (work → worked, live → lived, stop → stopped, study → studied). Verbi irregolari: vanno imparati a memoria (go → went, eat → ate, buy → bought). Nella sezione "Verbi irregolari" trovi la lista essenziale.',
+      'Negazioni e domande: DID + verbo BASE, per tutte le persone. I went → I didn\'t go → Did you go? (il passato è già in "did", quindi il verbo torna base).',
+      'Il verbo to be al passato fa was/were e NON usa did: I wasn\'t at home. Were you tired?',
+      'Pronuncia di -ed: /t/ dopo suoni sordi (worked), /d/ dopo suoni sonori (lived), /ɪd/ dopo t e d (wanted, needed). Non dire "work-ED"!',
+    ],
+    rules: [
+      { head: ['', 'Tutte le persone', 'Esempio (eat)'], rows: [
+        ['+', 'S + verbo-ed / 2ª colonna', 'I ate'], ['−', 'S + didn\'t + base', 'I didn\'t eat'], ['?', 'Did + S + base?', 'Did you eat?'],
+      ] },
+      { title: 'Espressioni di tempo', head: ['Inglese', 'Italiano'], rows: [
+        ['yesterday', 'ieri'], ['last night / last week / last year', 'ieri sera / la settimana scorsa / l\'anno scorso'], ['two days ago', 'due giorni fa'], ['in 2019', 'nel 2019'], ['When...? What time...?', 'Quando...? A che ora...?'],
+      ] },
+    ],
+    examples: [
+      { en: 'I finished school three years ago.', it: 'Ho finito la scuola tre anni fa.' },
+      { en: 'We visited a car factory last month.', it: 'Il mese scorso abbiamo visitato una fabbrica di auto.' },
+      { en: 'The machine broke down yesterday.', it: 'La macchina si è guastata ieri.' },
+      { en: 'Did you see the email? – No, I didn\'t.', it: 'Hai visto l\'email? – No.' },
+      { en: 'Where were you at 9 o\'clock?', it: 'Dov\'eri alle 9?' },
+    ],
+    breakdown: [
+      { sentence: 'When did you start your internship?', parts: [{ t: 'When', role: 'parola interrogativa' }, { t: 'did', role: 'ausiliare passato' }, { t: 'you', role: 'soggetto' }, { t: 'start', role: 'verbo BASE' }, { t: 'your internship?', role: 'oggetto' }], it: 'Quando hai iniziato il tirocinio?' },
+    ],
+    errors: [
+      { wrong: 'Did you went?', right: 'Did you go?', why: 'Dopo did: verbo base.' },
+      { wrong: 'I have seen him yesterday.', right: 'I saw him yesterday.', why: 'Con yesterday/ago/last si usa il past simple, non il present perfect.' },
+      { wrong: 'I didn\'t went.', right: 'I didn\'t go.', why: 'Didn\'t + base.' },
+      { wrong: 'He buyed a car.', right: 'He bought a car.', why: 'Buy è irregolare.' },
+      { wrong: 'I was go to Rome.', right: 'I went to Rome.', why: 'Non si mette "was" davanti al verbo.' },
+    ],
+    guided: [
+      gap('Yesterday I ___ (work) until 7 pm.', 'worked', 'Regolare: + ed.', 'regolare'),
+      gap('Last year we ___ (go) to London.', 'went', 'Go → went (irregolare).', 'irregolare'),
+      mcq('___ you see the match last night?', ['Do', 'Did', 'Were'], 1, 'Passato con verbo normale → Did.'),
+      mcq('She didn\'t ___ the email.', ['send', 'sent', 'sends'], 0, 'Didn\'t + base.'),
+    ],
+    practice: [
+      gap('I ___ (buy) a new laptop two weeks ago.', 'bought', 'Buy → bought.'),
+      gap('They ___ (stop) the line because of a fault.', 'stopped', 'Stop → stopped (raddoppio).'),
+      gap('He ___ (study) electronics at school.', 'studied', 'Consonante + y → -ied.'),
+      fix('Did she called you?', 'Did she call you?', 'Did + base.'),
+      fix('I have finished school in 2023.', 'I finished school in 2023.', 'Data precisa → past simple.'),
+      mcq('We ___ at the office yesterday.', ['was', 'were', 'did'], 1, 'We → were.'),
+      order('What did you do last weekend?', 'Q + did + S + base.'),
+      tr('Non sono andato al lavoro ieri.', ["I didn't go to work yesterday.", 'I did not go to work yesterday.'], 'Didn\'t + go.'),
+    ],
+    test: [
+      mcq('I ___ him two days ago.', ['have met', 'met', 'meet'], 1, '"Ago" → past simple.'),
+      gap('She ___ (write) a report last night.', 'wrote', 'Write → wrote.'),
+      gap('___ they arrive on time?', 'Did', 'Domanda al passato.'),
+      fix('We didn\'t saw the problem.', "We didn't see the problem.", 'Didn\'t + base.'),
+      gap('The engineers ___ (test) the new robot yesterday.', 'tested', 'Regolare: tested.'),
+      mcq('Where ___ you last night?', ['did', 'was', 'were'], 2, 'To be: were.'),
+      gap('I ___ (not / be) tired.', ["wasn't", 'was not'], 'Passato di to be negativo.'),
+      tr('Cosa hai mangiato a pranzo?', ['What did you eat for lunch?', 'What did you have for lunch?'], 'Did + base.'),
+    ],
+    sources: ['Materiale docente: HTEC8 BASIC COMPARATIVE GRAMMAR SCHEME (ATE – past simple)'],
+  },
+
+  {
+    id: 'm1-future', module: 1, level: 'A1', minutes: 25,
+    title: 'Future: will, going to, present continuous', titleIt: 'Il futuro: will, going to, present continuous',
+    weight: { A2: 3, B1: 3, B2: 2 },
+    explain: [
+      'In inglese non c\'è un solo futuro. Scegli in base a COSA vuoi dire:',
+      'WILL + verbo base: decisioni prese ADESSO, previsioni personali (I think...), promesse, offerte. "The phone is ringing. I\'ll answer it." "I think it will rain."',
+      'BE GOING TO + verbo base: INTENZIONI già decise prima, e previsioni basate su prove evidenti. "I\'m going to study engineering." "Look at those clouds! It\'s going to rain."',
+      'PRESENT CONTINUOUS: appuntamenti e piani già organizzati (con ora/luogo). "I\'m meeting the HR manager at 10 tomorrow."',
+      'Con WILL la negazione è WON\'T (will not).',
+    ],
+    rules: [
+      { head: ['Forma', 'Uso', 'Esempio'], rows: [
+        ['will / won\'t + base', 'decisione immediata, previsione, promessa, offerta', 'I\'ll help you.'],
+        ['am/is/are going to + base', 'intenzione, previsione con prove', 'We\'re going to buy a new robot.'],
+        ['am/is/are + -ing', 'appuntamento organizzato', 'She\'s flying to Munich on Friday.'],
+        ['present simple', 'orari ufficiali', 'The bus leaves at 6.40.'],
+      ] },
+    ],
+    examples: [
+      { en: 'I\'ll send you the file tonight.', it: 'Ti mando il file stasera.', note: 'Promessa.' },
+      { en: 'I\'m going to look for a job in automation.', it: 'Cercherò un lavoro nell\'automazione.', note: 'Intenzione.' },
+      { en: 'Robots will do more jobs in the future.', it: 'I robot faranno più lavori in futuro.' },
+      { en: 'We\'re having a meeting on Monday at 9.', it: 'Lunedì alle 9 abbiamo una riunione.' },
+      { en: 'Be careful! You\'re going to fall!', it: 'Attento! Stai per cadere!' },
+    ],
+    breakdown: [
+      { sentence: 'I think I will pass the exam.', parts: [{ t: 'I think', role: 'opinione' }, { t: 'I', role: 'soggetto' }, { t: 'will', role: 'ausiliare futuro' }, { t: 'pass', role: 'verbo base' }, { t: 'the exam', role: 'oggetto' }], it: 'Penso che passerò l\'esame.' },
+    ],
+    errors: [
+      { wrong: 'I will to go.', right: 'I will go.', why: 'Will + verbo base senza "to".' },
+      { wrong: 'Tomorrow I go to the dentist (appuntamento).', right: 'Tomorrow I\'m going to the dentist.', why: 'Appuntamento organizzato → present continuous.' },
+      { wrong: 'I don\'t will come.', right: 'I won\'t come.', why: 'Negativa: won\'t.' },
+      { wrong: 'I going to study.', right: 'I\'m going to study.', why: 'Serve to be: I am going to.' },
+    ],
+    guided: [
+      mcq('"It\'s cold." – "___ close the window."', ["I'll", "I'm going to", 'I close'], 0, 'Decisione presa ora → will.'),
+      mcq('I\'ve decided. I ___ learn German.', ['will', 'am going to'], 1, 'Intenzione già decisa → going to.'),
+      gap('She ___ (not) come to the party. (will)', ["won't", 'will not'], 'Will not = won\'t.', 'negativa di will'),
+      mcq('Look at that car! It ___ crash!', ['will', 'is going to'], 1, 'Prova evidente → going to.'),
+    ],
+    practice: [
+      gap('I promise I ___ (be) on time.', ['will be', "'ll be"], 'Promessa → will.'),
+      mcq('We ___ the client at 3 pm tomorrow. It\'s in the calendar.', ['meet', 'are meeting', 'will meet'], 1, 'Appuntamento → present continuous.'),
+      fix('I will to call you later.', ["I will call you later.", "I'll call you later."], 'Will + base.'),
+      fix('He going to start a new job.', ["He's going to start a new job.", 'He is going to start a new job.'], 'Manca is.'),
+      gap('___ you help me with this box? (will)', 'Will', 'Richiesta: Will you...?'),
+      tr('Penso che domani pioverà.', ['I think it will rain tomorrow.', "I think it'll rain tomorrow."], 'Previsione personale → will.'),
+      order('What are you going to do after the course?', 'Going to per intenzioni.'),
+    ],
+    test: [
+      mcq('"The printer isn\'t working." – "Don\'t worry, I ___ fix it."', ["'ll", "'m going to"], 0, 'Decisione immediata.'),
+      mcq('My sister ___ get married in June. They\'ve booked everything.', ['will', 'is going to'], 1, 'Piano deciso.'),
+      gap('I ___ (not) tell anyone, I promise. (will)', ["won't", 'will not'], 'Promessa negativa.'),
+      mcq('The train ___ at 6.15 tomorrow morning.', ['leaves', 'will leaving', 'is leave'], 0, 'Orario ufficiale.'),
+      fix('Tomorrow I will to start at 8.', ["Tomorrow I will start at 8.", "Tomorrow I'll start at 8."], 'Niente "to".'),
+      gap('What time ___ you meeting Paolo? (present continuous)', 'are', 'Are you meeting...?'),
+      tr('Ti aiuto io!', ["I'll help you!", 'I will help you!'], 'Offerta → will.'),
+    ],
+  },
+
+  {
+    id: 'm1-prepositions', module: 1, level: 'A1', minutes: 20,
+    title: 'Prepositions of time and place', titleIt: 'Preposizioni di tempo e di luogo',
+    weight: { A2: 3, B1: 3, B2: 2 },
+    explain: [
+      'Le preposizioni sono testate in quasi tutti gli open cloze (A2 Key Part 5, B1 Part 6, B2 Part 2). Impara le regole AT / ON / IN come un triangolo: dal più preciso al più generale.',
+      'TEMPO: AT per orari e momenti precisi (at 8 o\'clock, at night, at the weekend); ON per giorni e date (on Monday, on 3rd May, on my birthday); IN per mesi, anni, stagioni e parti del giorno (in May, in 2025, in summer, in the morning).',
+      'LUOGO: AT per un punto (at the station, at work, at home); IN per uno spazio chiuso (in the box, in the room, in Italy); ON per una superficie (on the table, on the wall, on the screen).',
+      'Per le foto (Speaking): in the foreground (in primo piano), in the background (sullo sfondo), on the left/right, in the middle, next to, behind, in front of, between.',
+    ],
+    rules: [
+      { title: 'Tempo', head: ['AT', 'ON', 'IN'], rows: [
+        ['at 7.30, at noon, at night', 'on Monday, on Friday morning', 'in the morning/afternoon/evening'], ['at the weekend (UK), at Christmas', 'on 12th May, on my birthday', 'in July, in 2024, in winter'],
+      ] },
+      { title: 'Luogo', head: ['Preposizione', 'Significato', 'Esempio'], rows: [
+        ['next to', 'accanto a', 'The bank is next to the supermarket.'], ['opposite', 'di fronte a (dall\'altra parte)', 'opposite the station'], ['in front of', 'davanti a', 'in front of the machine'],
+        ['behind', 'dietro', 'behind the door'], ['between', 'tra (due)', 'between the desk and the window'], ['under / above', 'sotto / sopra (senza contatto)', 'under the table'],
+      ] },
+    ],
+    examples: [
+      { en: 'The meeting is on Tuesday at 10.', it: 'La riunione è martedì alle 10.' },
+      { en: 'I was born in 2005.', it: 'Sono nato nel 2005.' },
+      { en: 'She\'s at work now.', it: 'Lei è al lavoro adesso.' },
+      { en: 'The tools are in the red box on the shelf.', it: 'Gli attrezzi sono nella scatola rossa sullo scaffale.' },
+      { en: 'Go straight and turn right. The bank is next to the supermarket.', it: 'Vai dritto e gira a destra. La banca è accanto al supermercato.', note: 'Dal materiale della docente.' },
+    ],
+    breakdown: [
+      { sentence: 'In the background there is a big window.', parts: [{ t: 'In the background', role: 'luogo nella foto' }, { t: 'there is', role: 'c\'è' }, { t: 'a big window', role: 'soggetto' }], it: 'Sullo sfondo c\'è una grande finestra.' },
+    ],
+    errors: [
+      { wrong: 'in Monday', right: 'on Monday', why: 'Giorni → on.' },
+      { wrong: 'at the morning', right: 'in the morning', why: 'Parti del giorno → in (ma "at night").' },
+      { wrong: 'I\'m in home.', right: 'I\'m at home.', why: 'Espressione fissa: at home / at work / at school.' },
+      { wrong: 'I arrived to Milan.', right: 'I arrived in Milan.', why: 'Arrive in (città/paese), arrive at (luogo preciso).' },
+      { wrong: 'go to home', right: 'go home', why: 'Home dopo verbi di movimento non vuole "to".' },
+    ],
+    guided: [
+      mcq('The course starts ___ September.', ['on', 'in', 'at'], 1, 'Mesi → in.'),
+      mcq('See you ___ Friday!', ['on', 'in', 'at'], 0, 'Giorni → on.'),
+      mcq('The shop closes ___ 7 pm.', ['on', 'in', 'at'], 2, 'Orari → at.'),
+      gap('I\'m ___ home tonight.', 'at', 'Espressione fissa: at home.', 'casa'),
+    ],
+    practice: [
+      gap('My birthday is ___ 4th August.', 'on', 'Date → on.'),
+      gap('We arrived ___ London at midnight.', 'in', 'Arrive in + città.'),
+      gap('The picture is ___ the wall.', 'on', 'Superficie → on.'),
+      mcq('The café is ___ the bank and the post office.', ['between', 'among', 'next'], 0, 'Tra due cose → between.'),
+      fix('I usually go to home at 6.', 'I usually go home at 6.', 'Go home (senza to).'),
+      fix('We have English lessons at the afternoon.', 'We have English lessons in the afternoon.', 'In the afternoon.'),
+      tr('Il libro è sotto il tavolo.', ['The book is under the table.'], 'Under = sotto.'),
+    ],
+    test: [
+      mcq('I was born ___ 2004.', ['in', 'on', 'at'], 0, 'Anni → in.'),
+      mcq('We work ___ night.', ['in', 'on', 'at'], 2, 'At night (eccezione).'),
+      gap('The keys are ___ the drawer.', 'in', 'Dentro → in.'),
+      gap('She waited for me ___ the station.', 'at', 'Punto preciso → at.'),
+      fix('See you in Monday morning.', 'See you on Monday morning.', 'Giorno + parte del giorno → on.'),
+      mcq('In the ___ of the picture there are mountains.', ['background', 'backside', 'behind'], 0, 'Sullo sfondo = in the background.'),
+      tr('Ci vediamo alle 8 davanti al cinema.', ["See you at 8 in front of the cinema.", "I'll see you at 8 in front of the cinema.", "Let's meet at 8 in front of the cinema."], 'At + ora; in front of = davanti a.'),
+    ],
+    sources: ['Materiale docente: Inglese.pdf – Dare indicazioni', 'Materiale docente: BASIC PICTURE DESCRIPTION for B1 (prepositions of place)'],
+  },
+
+  {
+    id: 'm1-adj-adv', module: 1, level: 'A1', minutes: 20,
+    title: 'Adjectives and adverbs', titleIt: 'Aggettivi e avverbi',
+    weight: { A2: 3, B1: 3, B2: 2 },
+    explain: [
+      'Gli aggettivi in inglese sono INVARIABILI (niente plurale né femminile) e vanno PRIMA del nome: a red car, two red cars (non "reds cars").',
+      'Gli avverbi di modo descrivono COME si fa un\'azione e di solito si formano con -LY: quick → quickly, careful → carefully, easy → easily. Irregolari: good → well, fast → fast, hard → hard, late → late.',
+      'Aggettivi in -ED e -ING: -ED descrive come ti SENTI (I\'m bored = mi annoio), -ING descrive la cosa che causa la sensazione (the film is boring = il film è noioso). Errore classico: "I\'m boring" significa "sono noioso"!',
+      'Gradazione (dalla scheda della docente per le foto): a bit, quite, very, really, extremely: "They look quite happy."',
+    ],
+    rules: [
+      { head: ['Aggettivo', 'Avverbio'], rows: [['quick', 'quickly'], ['careful', 'carefully'], ['easy', 'easily'], ['good', 'well'], ['fast', 'fast'], ['hard', 'hard (hardly = a malapena!)']] },
+      { title: '-ed / -ing', head: ['-ed (come mi sento)', '-ing (com\'è la cosa)'], rows: [['bored', 'boring'], ['interested', 'interesting'], ['tired', 'tiring'], ['excited', 'exciting'], ['confused', 'confusing']] },
+    ],
+    examples: [
+      { en: 'She is a careful driver. She drives carefully.', it: 'È una guidatrice prudente. Guida con prudenza.' },
+      { en: 'He speaks English well.', it: 'Parla bene inglese.' },
+      { en: 'I\'m interested in robotics.', it: 'Mi interessa la robotica.' },
+      { en: 'The lesson was really interesting.', it: 'La lezione è stata davvero interessante.' },
+      { en: 'They look quite tired.', it: 'Sembrano piuttosto stanchi.' },
+    ],
+    breakdown: [
+      { sentence: 'The new robot works very quickly.', parts: [{ t: 'The new robot', role: 'aggettivo prima del nome' }, { t: 'works', role: 'verbo' }, { t: 'very quickly', role: 'grado + avverbio' }], it: 'Il nuovo robot lavora molto velocemente.' },
+    ],
+    errors: [
+      { wrong: 'I\'m very interesting in technology.', right: 'I\'m very interested in technology.', why: 'Come mi sento → -ed.' },
+      { wrong: 'He speaks English very good.', right: 'He speaks English very well.', why: 'Per descrivere un verbo serve l\'avverbio (well).' },
+      { wrong: 'reds cars', right: 'red cars', why: 'Gli aggettivi non hanno plurale.' },
+      { wrong: 'a car red', right: 'a red car', why: 'L\'aggettivo va prima del nome.' },
+    ],
+    guided: [
+      mcq('He drives very ___.', ['careful', 'carefully'], 1, 'Descrive il verbo → avverbio.'),
+      mcq('The film was ___. I fell asleep.', ['bored', 'boring'], 1, 'La cosa → -ing.'),
+      mcq('I\'m ___ in electronics.', ['interested', 'interesting'], 0, 'Come mi sento → -ed.'),
+      gap('She is a good singer. She sings ___.', 'well', 'Good → well.', 'avverbio irregolare'),
+    ],
+    practice: [
+      gap('Please speak ___ (slow).', 'slowly', 'slow → slowly.'),
+      mcq('We are very ___ about the trip!', ['excited', 'exciting'], 0, 'Come ci sentiamo → excited.'),
+      fix('I have two blacks bags.', 'I have two black bags.', 'Aggettivi invariabili.'),
+      fix('She works very hardly.', 'She works very hard.', 'Hard è già avverbio; hardly = a malapena.'),
+      order('He is a very fast worker.', 'Aggettivo prima del nome.'),
+      tr('Sono stanco dopo un viaggio così faticoso.', ["I'm tired after such a tiring journey.", "I am tired after such a tiring journey.", "I'm tired after such a tiring trip."], 'tired (io) / tiring (viaggio).'),
+    ],
+    test: [
+      mcq('The instructions are ___.', ['confused', 'confusing'], 1, 'Le istruzioni causano confusione → confusing.'),
+      gap('He answered the question ___ (easy).', 'easily', 'easy → easily.'),
+      mcq('She plays the guitar very ___.', ['good', 'well'], 1, 'Avverbio: well.'),
+      fix('I\'m boring, let\'s go out!', "I'm bored, let's go out!", 'Come mi sento → bored.'),
+      mcq('Choose the correct sentence.', ['It is a machine new.', 'It is a new machine.', 'It is a news machine.'], 1, 'Aggettivo invariabile prima del nome.'),
+      gap('Drive ___! The road is icy. (careful)', 'carefully', 'Avverbio di modo.'),
+      tr('Sono molto interessato a questo lavoro.', ["I'm very interested in this job.", 'I am very interested in this job.'], 'Interested in.'),
+    ],
+    sources: ['Materiale docente: BASIC PICTURE DESCRIPTION for B1 (quantifiers a bit/very/quite + adjectives)'],
+  },
+
+  {
+    id: 'm1-comparatives', module: 1, level: 'A1', minutes: 25,
+    title: 'Comparatives and superlatives', titleIt: 'Comparativi e superlativi',
+    weight: { A2: 3, B1: 3, B2: 2 },
+    explain: [
+      'Aggettivi CORTI (1 sillaba, o 2 sillabe in -y): comparativo con -ER + THAN, superlativo con THE -EST. cheap → cheaper than → the cheapest; easy → easier → the easiest.',
+      'Aggettivi LUNGHI (2+ sillabe): MORE + aggettivo + THAN, THE MOST + aggettivo. expensive → more expensive than → the most expensive.',
+      'Irregolari: good → better → the best; bad → worse → the worst; far → further → the furthest.',
+      'Uguaglianza: AS + aggettivo + AS (as fast as = veloce quanto). Negativa: not as ... as.',
+      'Nelle foto B1/B2 servono i confronti: "The first picture is more relaxing than the second one."',
+    ],
+    rules: [
+      { head: ['Aggettivo', 'Comparativo', 'Superlativo'], rows: [
+        ['small', 'smaller than', 'the smallest'], ['big', 'bigger than (raddoppio)', 'the biggest'], ['easy', 'easier than', 'the easiest'],
+        ['modern', 'more modern than', 'the most modern'], ['important', 'more important than', 'the most important'],
+        ['good', 'better than', 'the best'], ['bad', 'worse than', 'the worst'], ['far', 'further/farther than', 'the furthest'],
+      ] },
+    ],
+    examples: [
+      { en: 'Electric cars are quieter than petrol cars.', it: 'Le auto elettriche sono più silenziose di quelle a benzina.' },
+      { en: 'This is the most efficient motor we sell.', it: 'Questo è il motore più efficiente che vendiamo.' },
+      { en: 'My English is better than last year.', it: 'Il mio inglese è migliore dell\'anno scorso.' },
+      { en: 'The train is not as fast as the plane.', it: 'Il treno non è veloce quanto l\'aereo.' },
+    ],
+    breakdown: [
+      { sentence: 'Robots are more precise than humans.', parts: [{ t: 'Robots', role: 'soggetto' }, { t: 'are', role: 'verbo' }, { t: 'more precise', role: 'comparativo (aggettivo lungo)' }, { t: 'than humans', role: 'secondo termine (than = di/che)' }], it: 'I robot sono più precisi degli esseri umani.' },
+    ],
+    errors: [
+      { wrong: 'more better', right: 'better', why: 'Better è già comparativo.' },
+      { wrong: 'more cheap', right: 'cheaper', why: 'Aggettivo corto → -er.' },
+      { wrong: 'bigger of', right: 'bigger than', why: 'Il secondo termine si introduce con "than".' },
+      { wrong: 'the most good', right: 'the best', why: 'Irregolare.' },
+    ],
+    guided: [
+      mcq('A car is ___ than a bike.', ['fast', 'faster', 'more fast'], 1, 'Corto → -er.'),
+      mcq('This exercise is ___ than the first one.', ['difficulter', 'more difficult'], 1, 'Lungo → more.'),
+      gap('He is the ___ (good) player in the team.', 'best', 'Good → the best.', 'irregolare'),
+      gap('My phone is ___ than yours. (old)', 'older', 'Old → older.'),
+    ],
+    practice: [
+      gap('Today is ___ than yesterday. (hot)', 'hotter', 'Hot → hotter (raddoppio).'),
+      gap('It\'s the ___ (expensive) restaurant in town.', 'most expensive', 'Lungo → the most.'),
+      mcq('My results are ___ than last time.', ['worse', 'worst', 'more bad'], 0, 'Bad → worse.'),
+      fix('This laptop is more cheap than that one.', 'This laptop is cheaper than that one.', 'Cheap → cheaper.'),
+      fix('She is taller of her brother.', 'She is taller than her brother.', 'Than, non "of".'),
+      gap('He isn\'t as tall ___ his father.', 'as', 'Not as ... as.'),
+      tr('Questo è il giorno più bello della mia vita.', ['This is the best day of my life.', 'This is the most beautiful day of my life.'], 'Superlativo.'),
+    ],
+    test: [
+      mcq('Which is the ___ city in Italy?', ['bigger', 'biggest', 'most big'], 1, 'Superlativo di big.'),
+      gap('English is ___ (easy) than Chinese.', 'easier', 'Easy → easier.'),
+      gap('This is the ___ (bad) day of the week!', 'worst', 'Bad → the worst.'),
+      mcq('The new model is ___ efficient than the old one.', ['more', 'most', 'much'], 0, 'Comparativo lungo: more.'),
+      fix('This is more better.', 'This is better.', 'Niente "more" con better.'),
+      gap('My bag is as heavy ___ yours.', 'as', 'As ... as.'),
+      tr('Il secondo lavoro è più interessante del primo.', ['The second job is more interesting than the first one.', 'The second job is more interesting than the first.'], 'More + aggettivo lungo + than.'),
+    ],
+    sources: ['Materiale docente: BASIC PICTURE DESCRIPTION for B1 (COMPARISONS)'],
+  },
+
+  {
+    id: 'm1-modals', module: 1, level: 'A1', minutes: 25,
+    title: 'Modal verbs: can, must, have to, should', titleIt: 'Verbi modali: can, must, have to, should',
+    weight: { A2: 3, B1: 3, B2: 2 },
+    explain: [
+      'I modali (can, could, must, should, may, might, will, would) sono speciali: NON prendono -s alla terza persona, NON vogliono "to" dopo e fanno domande/negazioni da soli. She can swim (non "cans", non "can to swim"). Can you swim? I can\'t swim.',
+      'CAN = potere/sapere (capacità, permesso). COULD = passato di can / richiesta più cortese.',
+      'MUST = dovere (obbligo sentito da chi parla, regole scritte). HAVE TO = dovere (obbligo esterno: lavoro, legge). Attenzione: MUSTN\'T = è vietato, DON\'T HAVE TO = non è necessario. Sono molto diversi!',
+      'SHOULD = dovresti (consiglio). "You should wear safety glasses."',
+    ],
+    rules: [
+      { head: ['Modale', 'Significato', 'Esempio'], rows: [
+        ['can / can\'t', 'capacità, permesso', 'I can use AutoCAD.'], ['could', 'capacità passata, richiesta cortese', 'Could you help me?'],
+        ['must', 'obbligo (regola, decisione personale)', 'You must wear a helmet.'], ['mustn\'t', 'divieto', 'You mustn\'t smoke here.'],
+        ['have to / has to', 'obbligo esterno', 'I have to start at 7.'], ['don\'t have to', 'non necessario', 'You don\'t have to wear a tie.'],
+        ['should / shouldn\'t', 'consiglio', 'You should check the cables.'],
+      ] },
+    ],
+    examples: [
+      { en: 'I can speak Italian and a bit of English.', it: 'So parlare italiano e un po\' di inglese.' },
+      { en: 'You mustn\'t touch the machine when it is running.', it: 'Non devi toccare la macchina quando è in funzione.' },
+      { en: 'We don\'t have to work on Saturday.', it: 'Non dobbiamo (non è necessario) lavorare il sabato.' },
+      { en: 'You should take a break.', it: 'Dovresti fare una pausa.' },
+      { en: 'Could you send me the report, please?', it: 'Potresti mandarmi il report, per favore?' },
+    ],
+    breakdown: [
+      { sentence: 'Operators must wear protective gloves.', parts: [{ t: 'Operators', role: 'soggetto' }, { t: 'must', role: 'modale (obbligo)' }, { t: 'wear', role: 'verbo base (senza to)' }, { t: 'protective gloves', role: 'oggetto' }], it: 'Gli operatori devono indossare guanti protettivi.' },
+    ],
+    errors: [
+      { wrong: 'I must to go.', right: 'I must go.', why: 'Dopo i modali niente "to".' },
+      { wrong: 'He cans drive.', right: 'He can drive.', why: 'I modali non prendono -s.' },
+      { wrong: 'Do you can help me?', right: 'Can you help me?', why: 'I modali fanno la domanda da soli.' },
+      { wrong: 'You mustn\'t come (= non è necessario).', right: 'You don\'t have to come.', why: 'Mustn\'t = vietato; don\'t have to = non necessario.' },
+    ],
+    guided: [
+      mcq('She ___ speak three languages.', ['can', 'cans', 'can to'], 0, 'Can + base, senza -s.'),
+      mcq('You ___ smoke in the factory. It\'s forbidden.', ["mustn't", "don't have to"], 0, 'Vietato → mustn\'t.'),
+      mcq('It\'s Sunday. I ___ get up early.', ["mustn't", "don't have to"], 1, 'Non necessario → don\'t have to.'),
+      gap('You look tired. You ___ go to bed. (consiglio)', 'should', 'Consiglio → should.', 'consiglio'),
+    ],
+    practice: [
+      gap('My brother ___ to work on Saturdays. (obbligo esterno)', 'has', 'He has to.'),
+      mcq('___ you open the window, please?', ['Could', 'Must', 'Should'], 0, 'Richiesta cortese → could.'),
+      fix('I must to finish this today.', 'I must finish this today.', 'Must + base.'),
+      fix('Do you can come tomorrow?', 'Can you come tomorrow?', 'Domanda con can.'),
+      gap('When I was 5, I ___ swim. (capacità passata)', 'could', 'Passato di can.'),
+      tr('Devi indossare il casco.', ['You must wear a helmet.', 'You have to wear a helmet.', 'You must wear the helmet.', 'You have to wear the helmet.'], 'Obbligo: must / have to.'),
+      order('You should check the sensor first.', 'Should + base.'),
+    ],
+    test: [
+      mcq('Visitors ___ enter this area without permission.', ["mustn't", "don't have to", "shouldn't to"], 0, 'Divieto.'),
+      mcq('He ___ work tomorrow, it\'s a holiday.', ["doesn't have to", "mustn't"], 0, 'Non necessario.'),
+      gap('___ I use your phone? (permesso)', ['Can', 'Could', 'May'], 'Permesso: can/could/may.'),
+      fix('She can to repair cars.', 'She can repair cars.', 'Can + base.'),
+      mcq('You ___ see a doctor. (consiglio)', ['should', 'must to', 'have'], 0, 'Consiglio: should.'),
+      gap('I ___ (dover, obbligo esterno) start work at 6 every day.', 'have to', 'Obbligo esterno: have to.'),
+      tr('Non posso venire stasera.', ["I can't come tonight.", 'I cannot come tonight.', "I can't come this evening."], 'Can\'t + base.'),
+    ],
+  },
+
+  {
+    id: 'm1-connectors', module: 1, level: 'A1', minutes: 20,
+    title: 'Linking words: and, but, or, because, so, then', titleIt: 'Connettivi di base',
+    weight: { A2: 3, B1: 3, B2: 2 },
+    explain: [
+      'I connettivi collegano le idee. All\'esame di scrittura sono valutati nel criterio "Organisation": un testo senza connettivi sembra una lista di frasi staccate.',
+      'AND (e) aggiunge; BUT (ma) contrappone; OR (o) offre alternative; BECAUSE (perché) dà la causa; SO (quindi) dà la conseguenza; THEN / AFTER THAT (poi) indicano la sequenza; ALSO (inoltre) aggiunge.',
+      'Attenzione: "perché" nelle domande è WHY, nelle risposte è BECAUSE. "Why are you late? – Because the bus was late."',
+    ],
+    rules: [
+      { head: ['Connettivo', 'Funzione', 'Esempio'], rows: [
+        ['and', 'aggiunta', 'I work and study.'], ['but', 'contrasto', 'It\'s small but powerful.'], ['or', 'alternativa', 'Tea or coffee?'],
+        ['because', 'causa', 'I\'m tired because I worked late.'], ['so', 'conseguenza', 'It was late, so I took a taxi.'],
+        ['then / after that', 'sequenza', 'First check the power, then restart.'], ['also / too / as well', 'aggiunta', 'I also speak French. / I speak French too.'],
+      ] },
+    ],
+    examples: [
+      { en: 'I like action movies because they are exciting.', it: 'Mi piacciono i film d\'azione perché sono emozionanti.', note: 'Dal materiale della docente.' },
+      { en: 'The machine stopped, so we called a technician.', it: 'La macchina si è fermata, quindi abbiamo chiamato un tecnico.' },
+      { en: 'First, switch off the power. Then, open the panel.', it: 'Prima spegni la corrente. Poi apri il pannello.' },
+    ],
+    breakdown: [
+      { sentence: 'I wanted to come, but I had to work.', parts: [{ t: 'I wanted to come', role: 'frase 1' }, { t: 'but', role: 'connettivo di contrasto' }, { t: 'I had to work', role: 'frase 2' }], it: 'Volevo venire, ma dovevo lavorare.' },
+    ],
+    errors: [
+      { wrong: 'Why I was ill, I stayed home.', right: 'Because I was ill, I stayed at home.', why: 'Nelle risposte/cause si usa because.' },
+      { wrong: 'I like it, also I like...', right: 'I like it and I also like...', why: '"Also" va prima del verbo, non come congiunzione.' },
+    ],
+    guided: [
+      mcq('I was hungry, ___ I made a sandwich.', ['because', 'so', 'but'], 1, 'Conseguenza → so.'),
+      mcq('I stayed at home ___ I was ill.', ['because', 'so', 'or'], 0, 'Causa → because.'),
+      mcq('The car is old ___ it works well.', ['and', 'but', 'so'], 1, 'Contrasto → but.'),
+      gap('Do you prefer pizza ___ pasta?', 'or', 'Alternativa → or.', 'alternativa'),
+    ],
+    practice: [
+      gap('First, read the instructions. ___, start the machine.', ['Then', 'After that', 'Next'], 'Sequenza.'),
+      gap('___ are you learning English? – Because I need it for work.', 'Why', 'Domanda → why.'),
+      mcq('I speak English and I ___ speak Spanish.', ['also', 'too', 'so'], 0, 'Also prima del verbo.'),
+      fix('I was late so the bus was late.', ['I was late because the bus was late.', 'The bus was late, so I was late.'], 'La causa si introduce con because.'),
+      tr('Era tardi, quindi sono andato a casa.', ['It was late, so I went home.', 'It was late so I went home.'], 'Conseguenza: so.'),
+    ],
+    test: [
+      mcq('It was raining, ___ we didn\'t go out.', ['so', 'because', 'but'], 0, 'Conseguenza.'),
+      mcq('She passed the exam ___ she studied a lot.', ['so', 'because', 'or'], 1, 'Causa.'),
+      gap('I like my job, ___ it\'s very tiring.', 'but', 'Contrasto.'),
+      gap('I play football ___ basketball.', 'and', 'Aggiunta.'),
+      mcq('"___ do you want this job?" "Because I love technology."', ['Because', 'Why', 'What'], 1, 'Domanda: why.'),
+      tr('Mi piace il calcio perché è divertente.', ['I like football because it is fun.', "I like football because it's fun."], 'Because + causa.'),
+    ],
+    sources: ['Materiale docente: Inglese.pdf (Because...)', 'Cambridge compact B1 p.98 – linking words: and, but, because, although, also, as well'],
+  },
+]
